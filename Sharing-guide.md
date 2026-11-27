@@ -1,30 +1,49 @@
-DartPad uses GitHub [gists](https://gist.github.com/) to publicly share your creations.
+You can share a DartPad project with a link. DartPad can load code from a GitHub Gist, a pub.dev package, a tar archive, or a bundled sample.
 
 ## Share with a gist
 
-DartPad looks for a file named `main.dart` within your gist.
+DartPad uses GitHub [gists](https://gist.github.com/) to publicly share your code.
 
-To share your code with others:
+1. Create a public gist with your Dart files, for example `main.dart`.
+2. Open DartPad with the gist ID, without the username. For example, to open [gist.github.com/5c0e154dd50af4a9ac856908061291bc](https://gist.github.com/5c0e154dd50af4a9ac856908061291bc), use [dartpad.dev/?gist=5c0e154dd50af4a9ac856908061291bc](https://dartpad.dev/?gist=5c0e154dd50af4a9ac856908061291bc).
 
-1. Create a gist with a `main.dart` file.
-2. Direct DartPad to the gist ID, without any username specified. For example, to view [gist.github.com/5c0e154dd50af4a9ac856908061291bc](https://gist.github.com/5c0e154dd50af4a9ac856908061291bc) in DartPad, use the URL [dartpad.dev/?id=5c0e154dd50af4a9ac856908061291bc](https://dartpad.dev/?id=5c0e154dd50af4a9ac856908061291bc).
+`id=<gist-id>` is an alias for `gist=<gist-id>`, so existing `dartpad.dev/?id=...` links still work.
+
+How DartPad reads a gist:
+
+- Dart files at the root of the gist move into `lib/`. For example, `main.dart` becomes `lib/main.dart`. You can still use the original paths in the URL, for example `file=main.dart`.
+- If the gist has no `pubspec.yaml`, DartPad generates one. It adds dependencies from the `package:` imports in your code, if DartPad supports those packages.
+- DartPad uses Flutter if your code imports Flutter, otherwise Dart. Use `sdk=dart` or `sdk=flutter` to choose.
 
 Some example gists:
 
 - [gist.github.com/4a68e553746602d851ab3da6aeafc3dd](https://gist.github.com/4a68e553746602d851ab3da6aeafc3dd)
 - [gist.github.com/a1d5666d6b54a45eb170b897895cf757](https://gist.github.com/a1d5666d6b54a45eb170b897895cf757)
 
-Query parameters
-- `id` - the Gist ID to load
-- sample - alias for `id`
-- sample_id - alias for `id`
-- channel - the Flutter SDK channel to use (`stable`, `beta`, or `main`)
-- embed - whether to use the embedded layout (`true` or `false`)
-- run - whether to run the snippet automatically (`true` or `false`)
+## Share a pub.dev package
 
+Use `package=<name>` to open the latest version of a package from pub.dev. Add `version=<version>` for an exact version. For example, to open a package's example:
+
+```text
+https://dartpad.dev/?package=<name>&root=example&file=example/lib/main.dart
+```
+
+## Share an archive
+
+Use `url=<url>` to open a tar archive, optionally gzip compressed. The server that hosts the archive must allow cross-origin requests from `dartpad.dev`.
+
+## Query parameters
+
+See [Link or embed](https://github.com/dart-lang/dart-pad#link-or-embed) in the DartPad README for the full list of query parameters and their defaults.
+
+## Changes from the previous DartPad
+
+- `sample` now selects a bundled sample. It is no longer an alias for `id`. Use `gist` or `id` for gists.
+- `channel` only selects the API docs channel for `sample_id`. To choose an SDK, use `sdk`.
+- `run` is ignored.
 
 Happy sharing!
 
-### Share within DartPad
+## Share within DartPad
 
 DartPad previously supported sharing and updating Gists directly within the DartPad UI. This is no longer supported. To provide feedback on or support for a potential replacement, check out https://github.com/dart-lang/dart-pad/issues/2733.
