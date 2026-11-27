@@ -7,6 +7,7 @@ DartPad can be embedded in any web page with a plain `iframe`. Add `embed=true` 
   width="100%"
   height="600"
   style="border: 0"
+  allow="clipboard-read; clipboard-write"
 ></iframe>
 ```
 
@@ -40,6 +41,7 @@ For example, to embed the example of a pub.dev package:
   width="100%"
   height="600"
   style="border: 0"
+  allow="clipboard-read; clipboard-write"
 ></iframe>
 ```
 
@@ -54,6 +56,15 @@ For example, to embed the example of a pub.dev package:
 `panels` takes a comma-separated list of `console`, `problems`, `preview`, `tabs`, `filetree`, `statusbar`, and `appbar`. Prefix each name with `+` to expand the panel, or `-` to hide it in an embed. The user can still change the layout after the page loads.
 
 The [DartPad README](https://github.com/dart-lang/dart-pad#link-or-embed) has the full list of query parameters, defaults, and panel rules.
+
+## Allow clipboard access
+
+Browsers block clipboard access in cross-origin iframes unless the host page allows it. Add `allow="clipboard-read; clipboard-write"` to the `iframe`:
+
+- `clipboard-write` is needed for Copy and Cut in the editor context menu, and for copying file paths from the file tree and tabs.
+- `clipboard-read` is needed for Paste in the editor context menu.
+
+Keyboard shortcuts such as Ctrl+C and Ctrl+V work without these permissions. See [Chromium's documentation on permissions in cross-origin iframes](https://www.chromium.org/Home/chromium-security/deprecating-permissions-in-cross-origin-iframes/) for more information.
 
 ## Performance and multiple embeds
 
